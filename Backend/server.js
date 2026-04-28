@@ -20,4 +20,4 @@ const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 const todoRoutes = require("./routes/todoRoutes");
-app.use("/api/todos", todoRoutes);
+app.use("/todos", todoRoutes);

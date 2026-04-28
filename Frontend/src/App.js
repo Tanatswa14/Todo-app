@@ -1,54 +1,55 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react"
+import axios from "axios"
 
 function App() {
-  const [todos, setTodos] = useState([]);
-  const [text, setText] = useState("");
-  const [editingId, setEditingId] = useState(null);
-  const [editingText, setEditingText] = useState("");
+  const [todos, setTodos] = useState([])
+  const [text, setText] = useState("")
+  const [editingId, setEditingId] = useState(null)
+  const [editingText, setEditingText] = useState("")
 
   const API_URL = "https://todo-app-2-xxxx.onrender.com/todos"
 
   useEffect(() => {
-    fetchTodos();
-  }, []);
+    fetchTodos()
+  }, [])
 
   const fetchTodos = async () => {
-    const res = await axios.get(API);
-    setTodos(res.data);
-  };
+    const res = await axios.get(API_URL)
+    setTodos(res.data)
+  }
 
   const addTodo = async () => {
-    if (!text.trim()) return;
-    await axios.post(API, { text });
-    setText("");
-    fetchTodos();
-  };
+    if (!text.trim()) return
+    await axios.post(API_URL, { text })
+    setText("")
+    fetchTodos()
+  }
 
   const deleteTodo = async (id) => {
-    await axios.delete(`${API}/${id}`);
-    fetchTodos();
-  };
+    await axios.delete(`${API_URL}/${id}`)
+    fetchTodos()
+  }
 
   const toggleComplete = async (todo) => {
-    await axios.put(`${API}/${todo._id}`, {
+    await axios.put(`${API_URL}/${todo._id}`, {
       ...todo,
-      completed: !todo.completed,
-    });
-    fetchTodos();
-  };
+      completed: !todo.completed
+    })
+    fetchTodos()
+  }
 
   const startEdit = (todo) => {
-    setEditingId(todo._id);
-    setEditingText(todo.text);
-  };
+    setEditingId(todo._id)
+    setEditingText(todo.text)
+  }
 
   const saveEdit = async (id) => {
-    await axios.put(`${API}/${id}`, { text: editingText });
-    setEditingId(null);
-    setEditingText("");
-    fetchTodos();
-  };
+    if (!editingText.trim()) return
+    await axios.put(`${API_URL}/${id}`, { text: editingText })
+    setEditingId(null)
+    setEditingText("")
+    fetchTodos()
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 p-6 flex justify-center">
@@ -58,7 +59,6 @@ function App() {
           Todo App
         </h1>
 
-        {/* Input */}
         <div className="flex gap-3 mb-6">
           <input
             className="flex-1 border rounded-lg p-2"
@@ -74,7 +74,6 @@ function App() {
           </button>
         </div>
 
-        {/* Table */}
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-gray-200 text-left">
@@ -88,7 +87,6 @@ function App() {
             {todos.map((todo) => (
               <tr key={todo._id} className="border-b">
 
-                {/* Task */}
                 <td className="p-3">
                   {editingId === todo._id ? (
                     <input
@@ -103,21 +101,19 @@ function App() {
                   )}
                 </td>
 
-                {/* Status */}
                 <td className="p-3">
                   <span className={todo.completed ? "text-green-600" : "text-yellow-600"}>
                     {todo.completed ? "Completed" : "Pending"}
                   </span>
                 </td>
 
-                {/* Actions */}
                 <td className="p-3 flex gap-2 justify-center">
                   
                   <button
                     onClick={() => toggleComplete(todo)}
                     className="bg-green-500 text-white px-3 py-1 rounded"
                   >
-                    ✓
+                    {todo.completed ? "Undo" : "Done"}
                   </button>
 
                   {editingId === todo._id ? (
@@ -140,7 +136,7 @@ function App() {
                     onClick={() => deleteTodo(todo._id)}
                     className="bg-red-500 text-white px-3 py-1 rounded"
                   >
-                    X
+                    Delete
                   </button>
 
                 </td>
@@ -151,7 +147,7 @@ function App() {
 
       </div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

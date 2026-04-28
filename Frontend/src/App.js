@@ -7,7 +7,7 @@ function App() {
   const [editingId, setEditingId] = useState(null)
   const [editingText, setEditingText] = useState("")
 
-  const API_URL = "https://todo-app-2-xxxx.onrender.com/todos"
+  const API_URL = "https://todo-app-2-g37a.onrender.com/todos"
 
   useEffect(() => {
     fetchTodos()
